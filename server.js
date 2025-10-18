@@ -22,6 +22,11 @@ app.get('/health', (req, res) => res.json({ status: 'ok', time: new Date().toISO
 // routes
 app.use('/api/recipes', recipeRoutes);
 
+app.get('/', (req, res) => {
+  res.send('Welcome to the Recipes API! 🍲 Use /api/recipes to interact with the API.');
+});
+
+
 // fallback
 app.use((req, res, next) => {
   res.status(404);
